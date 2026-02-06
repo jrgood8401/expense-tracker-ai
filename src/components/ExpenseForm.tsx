@@ -46,25 +46,27 @@ export default function ExpenseForm({ onSubmit, initialData, onCancel }: Props) 
     }
   }
 
+  const inputClass = "w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder:text-gray-400 dark:placeholder:text-gray-500";
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Date
           </label>
           <input
             type="date"
             value={form.date}
             onChange={(e) => setForm({ ...form, date: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            className={inputClass}
           />
           {errors.date && (
-            <p className="text-red-500 text-xs mt-1">{errors.date}</p>
+            <p className="text-red-500 dark:text-red-400 text-xs mt-1">{errors.date}</p>
           )}
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Amount ($)
           </label>
           <input
@@ -74,16 +76,16 @@ export default function ExpenseForm({ onSubmit, initialData, onCancel }: Props) 
             placeholder="0.00"
             value={form.amount}
             onChange={(e) => setForm({ ...form, amount: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            className={inputClass}
           />
           {errors.amount && (
-            <p className="text-red-500 text-xs mt-1">{errors.amount}</p>
+            <p className="text-red-500 dark:text-red-400 text-xs mt-1">{errors.amount}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
           Category
         </label>
         <select
@@ -91,7 +93,7 @@ export default function ExpenseForm({ onSubmit, initialData, onCancel }: Props) 
           onChange={(e) =>
             setForm({ ...form, category: e.target.value as Category })
           }
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+          className={inputClass}
         >
           {CATEGORIES.map((cat) => (
             <option key={cat} value={cat}>
@@ -102,7 +104,7 @@ export default function ExpenseForm({ onSubmit, initialData, onCancel }: Props) 
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
           Description
         </label>
         <input
@@ -110,17 +112,17 @@ export default function ExpenseForm({ onSubmit, initialData, onCancel }: Props) 
           placeholder="What was this expense for?"
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+          className={inputClass}
         />
         {errors.description && (
-          <p className="text-red-500 text-xs mt-1">{errors.description}</p>
+          <p className="text-red-500 dark:text-red-400 text-xs mt-1">{errors.description}</p>
         )}
       </div>
 
       <div className="flex gap-3">
         <button
           type="submit"
-          className="flex-1 bg-indigo-600 text-white rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-indigo-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          className="flex-1 bg-indigo-600 text-white rounded-lg px-4 py-2.5 text-sm font-medium hover:bg-indigo-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
         >
           {initialData ? "Update Expense" : "Add Expense"}
         </button>
@@ -128,7 +130,7 @@ export default function ExpenseForm({ onSubmit, initialData, onCancel }: Props) 
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+            className="px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
           >
             Cancel
           </button>
@@ -136,7 +138,7 @@ export default function ExpenseForm({ onSubmit, initialData, onCancel }: Props) 
       </div>
 
       {submitted && (
-        <div className="bg-green-50 border border-green-200 text-green-700 rounded-lg px-4 py-2 text-sm">
+        <div className="bg-green-50 dark:bg-green-900/50 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 rounded-lg px-4 py-2 text-sm">
           Expense added successfully!
         </div>
       )}
