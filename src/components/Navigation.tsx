@@ -7,6 +7,7 @@ const links = [
   { href: "/", label: "Dashboard" },
   { href: "/expenses", label: "Expenses" },
   { href: "/analytics", label: "Analytics" },
+  { href: "/budget", label: "Budget" },
 ];
 
 export default function Navigation() {

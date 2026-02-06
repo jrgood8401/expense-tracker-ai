@@ -1,4 +1,4 @@
-import { Expense, Category, ExpenseFilters } from "@/types/expense";
+import { Expense, Category, ExpenseFilters, Budget, BudgetAlertLevel, BudgetStatus, BudgetOverview } from "@/types/expense";
 import {
   startOfMonth,
   endOfMonth,
@@ -134,3 +134,48 @@ export const CATEGORY_COLORS: Record<Category, string> = {
   Bills: "#14b8a6",
   Other: "#6b7280",
 };
+
+export function getBudgetAlertLevel(percentage: number): BudgetAlertLevel {
+  if (percentage >= 100) return "exceeded";
+  if (percentage >= 80) return "warning";
+  return "safe";
+}
+
+export function getBudgetOverview(expenses: Expense[], budget: Budget): BudgetOverview {
+  const monthlyExpenses = expenses.filter((e) => {
+    const d = parseISO(e.date);
+    const now = new Date();
+    return isWithinInterval(d, { start: startOfMonth(now), end: endOfMonth(now) });
+  });
+
+  const monthlySpent = monthlyExpenses.reduce((sum, e) => sum + e.amount, 0);
+
+  let overall: BudgetStatus | null = null;
+  if (budget.monthlyLimit > 0) {
+    const percentage = (monthlySpent / budget.monthlyLimit) * 100;
+    overall = {
+      spent: monthlySpent,
+      limit: budget.monthlyLimit,
+      percentage,
+      alertLevel: getBudgetAlertLevel(percentage),
+    };
+  }
+
+  const byCategory: Partial<Record<Category, BudgetStatus>> = {};
+  for (const [cat, limit] of Object.entries(budget.categoryLimits)) {
+    if (limit && limit > 0) {
+      const catSpent = monthlyExpenses
+        .filter((e) => e.category === cat)
+        .reduce((sum, e) => sum + e.amount, 0);
+      const percentage = (catSpent / limit) * 100;
+      byCategory[cat as Category] = {
+        spent: catSpent,
+        limit,
+        percentage,
+        alertLevel: getBudgetAlertLevel(percentage),
+      };
+    }
+  }
+
+  return { overall, byCategory };
+}

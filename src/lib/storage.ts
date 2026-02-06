@@ -1,6 +1,7 @@
-import { Expense } from "@/types/expense";
+import { Expense, Budget } from "@/types/expense";
 
 const STORAGE_KEY = "expense-tracker-data";
+const BUDGET_KEY = "expense-tracker-budget";
 
 export function loadExpenses(): Expense[] {
   if (typeof window === "undefined") return [];
@@ -15,6 +16,21 @@ export function loadExpenses(): Expense[] {
 export function saveExpenses(expenses: Expense[]): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+}
+
+export function loadBudget(): Budget | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const data = localStorage.getItem(BUDGET_KEY);
+    return data ? JSON.parse(data) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveBudget(budget: Budget): void {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(BUDGET_KEY, JSON.stringify(budget));
 }
 
 export function exportToCSV(expenses: Expense[]): void {

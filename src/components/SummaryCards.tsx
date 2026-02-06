@@ -1,24 +1,47 @@
 "use client";
 
-import { Expense } from "@/types/expense";
+import { Expense, Budget } from "@/types/expense";
 import {
   formatCurrency,
   getTotalSpending,
   getMonthlySpending,
   getWeeklySpending,
   getSpendingByCategory,
+  getBudgetOverview,
 } from "@/lib/utils";
 
 interface Props {
   expenses: Expense[];
+  budget?: Budget;
 }
 
-export default function SummaryCards({ expenses }: Props) {
+export default function SummaryCards({ expenses, budget }: Props) {
   const total = getTotalSpending(expenses);
   const monthly = getMonthlySpending(expenses);
   const weekly = getWeeklySpending(expenses);
   const topCategory = getSpendingByCategory(expenses)[0];
   const avgExpense = expenses.length > 0 ? total / expenses.length : 0;
+
+  const budgetOverview = budget ? getBudgetOverview(expenses, budget) : null;
+  const monthlyBudget = budgetOverview?.overall;
+
+  let monthSub = "Current month";
+  if (monthlyBudget) {
+    const remaining = monthlyBudget.limit - monthlyBudget.spent;
+    if (monthlyBudget.alertLevel === "exceeded") {
+      monthSub = `Over by ${formatCurrency(Math.abs(remaining))}`;
+    } else {
+      monthSub = `${formatCurrency(remaining)} remaining`;
+    }
+  }
+
+  const monthColor = monthlyBudget
+    ? monthlyBudget.alertLevel === "exceeded"
+      ? "bg-red-50 text-red-700"
+      : monthlyBudget.alertLevel === "warning"
+        ? "bg-amber-50 text-amber-700"
+        : "bg-emerald-50 text-emerald-700"
+    : "bg-emerald-50 text-emerald-700";
 
   const cards = [
     {
@@ -35,8 +58,8 @@ export default function SummaryCards({ expenses }: Props) {
     {
       label: "This Month",
       value: formatCurrency(monthly),
-      sub: "Current month",
-      color: "bg-emerald-50 text-emerald-700",
+      sub: monthSub,
+      color: monthColor,
       icon: (
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />

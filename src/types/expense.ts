@@ -35,3 +35,22 @@ export interface ExpenseFilters {
   dateRange: DateRange | null;
   search: string;
 }
+
+export interface Budget {
+  monthlyLimit: number;
+  categoryLimits: Partial<Record<Category, number>>;
+}
+
+export type BudgetAlertLevel = "safe" | "warning" | "exceeded";
+
+export interface BudgetStatus {
+  spent: number;
+  limit: number;
+  percentage: number;
+  alertLevel: BudgetAlertLevel;
+}
+
+export interface BudgetOverview {
+  overall: BudgetStatus | null;
+  byCategory: Partial<Record<Category, BudgetStatus>>;
+}

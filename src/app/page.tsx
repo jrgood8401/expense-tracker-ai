@@ -9,7 +9,7 @@ import ExpenseList from "@/components/ExpenseList";
 import { exportToCSV } from "@/lib/storage";
 
 function DashboardContent() {
-  const { expenses, isLoaded, addExpense, updateExpense, deleteExpense } =
+  const { expenses, isLoaded, addExpense, updateExpense, deleteExpense, budget } =
     useApp();
   const [showForm, setShowForm] = useState(false);
 
@@ -89,7 +89,7 @@ function DashboardContent() {
         </div>
       )}
 
-      <SummaryCards expenses={expenses} />
+      <SummaryCards expenses={expenses} budget={budget} />
 
       <div>
         <h2 className="text-lg font-semibold text-gray-900 mb-4">
